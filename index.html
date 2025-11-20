@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Grok AI Query - [Your Name]</title>
+  <style>
+    body { font-family: Arial; background: linear-gradient(135deg, #120028, #2c0055); color: white; margin:0; padding:20px; min-height:100vh; display:flex; flex-direction:column; align-items:center; }
+    .box { background: rgba(255,255,255,0.1); padding:30px; border-radius:20px; width:90%; max-width:700px; box-shadow:0 0 30px rgba(138,43,226,0.5); backdrop-filter:blur(10px); }
+    h1 { text-align:center; color:#BB86FC; }
+    textarea { width:100%; height:120px; padding:15px; border:none; border-radius:12px; font-size:16px; margin:15px 0; }
+    button { width:100%; padding:15px; background:#BB86FC; color:black; border:none; border-radius:12px; font-size:18px; font-weight:bold; cursor:pointer; }
+    button:hover { background:#CF9FFF; }
+    #answer { margin-top:20px; padding:20px; background:rgba(0,0,0,0.4); border-radius:12px; min-height:100px; display:none; white-space:pre-wrap; }
+    footer { margin-top:40px; text-align:center; font-size:18px; }
+    .highlight { color:#03DAC6; font-weight:bold; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h1>Grok AI Query System</h1>
+    <p style="text-align:center;">Ask any question — Connected via Official xAI Grok API (Not ChatGPT)</p>
+    
+    <textarea id="question" placeholder="Type your question here..."></textarea>
+    <button onclick="askGrok()">Ask Grok AI</button>
+    
+    <div id="answer">Grok is thinking...</div>
+  </div>
+
+  <footer>
+    <strong>Submitted by:</strong> <span class="highlight">[NSUGBE LISA CHIAMAKA]</span><br>
+    <strong>Matric Number:</strong> <span class="highlight">[23CH034203]</span><br><br>
+    <strong>Live Demo URL:</strong> 
+    <a href="https://grok-Nsugbe_Lisa_23CH034203.onrender.com" target="_blank" style="color:#03DAC6;">
+      https://grok-Nsugbe_Lisa_23CH034203.onrender.com
+    </a><br>
+    <small>API Key Integrated • xAI Docs: https://docs.x.ai</small>
+  </footer>
+
+  <script>
+    
+    const XAI_API_KEY = '[xai-jp9rxgb1sjQcgM939gd6sNaaJHxJoqsrk9Uw3QSHKVVjBEsO1xEd5X2nGMgZjxDUP23N1hgoZpUltGmn]';
+
+    async function askGrok() {
+      const question = document.getElementById("question").value.trim();
+      const answerDiv = document.getElementById("answer");
+      
+      if (!question) {
+        answerDiv.style.display = "block";
+        answerDiv.textContent = "Please type a question!";
+        return;
+      }
+
+      if (!XAI_API_KEY || XAI_API_KEY === '[xai-jp9rxgb1sjQcgM939gd6sNaaJHxJoqsrk9Uw3QSHKVVjBEsO1xEd5X2nGMgZjxDUP23N1hgoZpUltGmn]') {
+        answerDiv.style.display = "block";
+        answerDiv.textContent = "Please add your correct xAI API key in the script!";
+        return;
+      }
+
+      answerDiv.style.display = "block";
+      answerDiv.textContent = "Grok is thinking...";
+
+      try {
+        const response = await fetch("https://api.x.ai/v1/chat/completions", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "Authorization": `Bearer ${xai-jp9rxgb1sjQcgM939gd6sNaaJHxJoqsrk9Uw3QSHKVVjBEsO1xEd5X2nGMgZjxDUP23N1hgoZpUltGmn}`
+          },
+          body: JSON.stringify({
+            messages: [{ role: "user", content: question }],
+            model: "grok-3-mini",
+            temperature: 0.7
+          })
+        });
+
+        if (!response.ok) {
+          throw new Error(`API Error: ${response.status} - Check your key or quota.`);
+        }
+
+        const data = await response.json();
+        const reply = data.choices?.[0]?.message?.content || "No response from Grok.";
+        answerDiv.textContent = reply;
+
+      } catch (error) {
+        answerDiv.textContent = `Error: ${error.message}\n\nTips: Verify API key at console.x.ai. Usage costs tokens—check billing.`;
+        console.error(error);
+      }
+    }
+
+    // Press Enter to send
+    document.getElementById("question").addEventListener("keypress", function(e) {
+      if (e.key === "Enter" && !e.shiftKey) {
+        e.preventDefault();
+        askGrok();
+      }
+    });
+  </script>
+</body>
+</html>
