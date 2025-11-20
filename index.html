@@ -28,18 +28,18 @@
   </div>
 
   <footer>
-    <strong>Submitted by:</strong> <span class="highlight">[NSUGBE LISA CHIAMAKA]</span><br>
-    <strong>Matric Number:</strong> <span class="highlight">[23CH034203]</span><br><br>
+    <strong>Submitted by:</strong> <span class="highlight">NSUGBE LISA CHIAMAKA</span><br>
+    <strong>Matric Number:</strong> <span class="highlight">23CH034203</span><br><br>
     <strong>Live Demo URL:</strong> 
-    <a href="https://grok-NsugbeLisaChiamaka-23CH034203-CSC331.onrender.com" target="_blank" style="color:#03DAC6;">
-      https://grok-Nsugbe_Lisa_23CH034203.onrender.com
+    <a href="https://grok-NsugbeLisaChiamaka23CH034203-CSC331.onrender.com" target="_blank" style="color:#03DAC6;">
+      https://grok-NsugbeLisa23CH034203-CSC331.onrender.com
     </a><br>
     <small>API Key Integrated • xAI Docs: https://docs.x.ai</small>
   </footer>
 
   <script>
     
-    const XAI_API_KEY = '[xai-jp9rxgb1sjQcgM939gd6sNaaJHxJoqsrk9Uw3QSHKVVjBEsO1xEd5X2nGMgZjxDUP23N1hgoZpUltGmn]';
+    const XAI_API_KEY = 'xai-oqw7MYQDCZVjFoqGurCTGNWQ7ym2k3iAZiGE3EWQJH4p8UoM3WLTnEQFMiIunrRhjxoc7xHEpLP0vjEk';
 
     async function askGrok() {
       const question = document.getElementById("question").value.trim();
@@ -51,7 +51,7 @@
         return;
       }
 
-      if (!XAI_API_KEY || XAI_API_KEY === '[xai-jp9rxgb1sjQcgM939gd6sNaaJHxJoqsrk9Uw3QSHKVVjBEsO1xEd5X2nGMgZjxDUP23N1hgoZpUltGmn]') {
+      if (!XAI_API_KEY || XAI_API_KEY === 'xai-oqw7MYQDCZVjFoqGurCTGNWQ7ym2k3iAZiGE3EWQJH4p8UoM3WLTnEQFMiIunrRhjxoc7xHEpLP0vjEk') {
         answerDiv.style.display = "block";
         answerDiv.textContent = "Please add your correct xAI API key in the script!";
         return;
@@ -65,7 +65,7 @@
           method: "POST",
           headers: {
             "Content-Type": "application/json",
-            "Authorization": `Bearer ${xai-jp9rxgb1sjQcgM939gd6sNaaJHxJoqsrk9Uw3QSHKVVjBEsO1xEd5X2nGMgZjxDUP23N1hgoZpUltGmn}`
+            "Authorization": `Bearer ${xai-oqw7MYQDCZVjFoqGurCTGNWQ7ym2k3iAZiGE3EWQJH4p8UoM3WLTnEQFMiIunrRhjxoc7xHEpLP0vjEk}`
           },
           body: JSON.stringify({
             messages: [{ role: "user", content: question }],
